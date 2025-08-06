@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EAI>
+    <SvcRs>
+        <ChannelId>CEWS@</ChannelId>
+        <SvcCode>AC_EDP_PSTS_N</SvcCode>
+        <SvcRqId>25032600005236</SvcRqId>
+        <StatusCode>0000000</StatusCode>
+    </SvcRs>
+    <BIBRs>
+        <UserId/>
+    </BIBRs>
+    <SubSvcRs>
+        <SubSvc>
+            <SubSvcRsHeader>
+                <SvcCode>AC_EDP_PSTS_N</SvcCode>
+                <StatusCode>0000000</StatusCode>
+                <TxnRef>25032600005236</TxnRef>
+                <SubSvcSeq/>
+                <ErrorHost/>
+                <ErrorCode/>
+                <ErrorDesc/>
+                <EAIErrCode/>
+                <EAIErrDesc/>
+                <EATErrInfo/>
+            </SubSvcRsHeader>
+            <SubSvcRsDetail>
+                <SubSvcRsHTTPHeader>
+                    <RqId>81ca10b9-1543-4184-b1a6-a845b44e0e7f</RqId>
+                    <CorrelationId/>
+                    <ResponseDateTime>2025-03-26T15:11:45+08:00</ResponseDateTime>
+                    <HTTPStatus>200</HTTPStatus>
+                </SubSvcRsHTTPHeader>
+                <SubSvcRsHTTPBody>
+                    <participants>
+                        <name>CITI BANK</name>
+                        <bic>ZYYJ8658XXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-02-04T15:23:54+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>Maybank Singapore</name>
+                        <bic>ZYBPSGSOXXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-02-04T15:23:54+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>EDP SIM BANK</name>
+                        <bic>EDPSIMSGXXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-02-04T15:23:54+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>OCBC BANK</name>
+                        <bic>OCBCSG95XXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-02-04T15:23:54+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>Standard Chartered Bank</name>
+                        <bic>SCBLSG22XXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-01-01T12:00:00+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>Raybank Malaysia</name>
+                        <bic>MBBESGS0XXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-02-04T15:23:54+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>UNITED OVERSEAS BANK LIMITED</name>
+                        <bic>UOVBSGSOXXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-03-07T12:04:52+08:00</lastUpdate>
+                    </participants>
+                    <participants>
+                        <name>DBS BANK</name>
+                        <bic>DBSSSGS0XXX</bic>
+                        <status>SIGN_ON</status>
+                        <lastUpdate>2025-03-14T11:55:58+08:00</lastUpdate>
+                    </participants>
+                </SubSvcRsHTTPBody>
+            </SubSvcRsDetail>
+        </SubSvc>
+    </SubSvcRs>
+</EAI>
