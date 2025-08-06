@@ -1,0 +1,18 @@
+deploymentSet:
+  - name: PKG_DEPLOY
+    task: copyFile
+    inclSubdir: "yes"
+    source: "cem-bank-lookup-batch-1.0.0.jar"
+    target: "/prodlib/CEWMSSG4/batch/."
+
+  - name: CNFG_DEPLOY
+    task: rsync
+    inclSubdir: "no"
+    source: "config/*"
+    target: "/prodlib/CEWMSSG4/batch/conf/cewbanklookupbatch/"
+
+  - name: SCRIPTS_DEPLOY
+    task: rsync
+    inclSubdir: "no"
+    source: "scripts/"
+    target: "/prodlib/CEWMSSG4/batch/"

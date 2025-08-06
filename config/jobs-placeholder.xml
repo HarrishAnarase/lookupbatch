@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:batch="http://www.springframework.org/schema/batch"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/batch https://www.springframework.org/schema/batch/spring-batch.xsd
+           http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Import other configurations -->
+    <import resource="database.xml" />
+    <import resource="context.xml" />
+    <import resource="jobs-common.xml" />
+
+    <!-- ============================= -->
+    <!-- Batch Jobs Definition Start   -->
+    <!-- ============================= -->
+
+    <!-- Test Job (Placeholder) -->
+    <batch:job id="testJob" restartable="true" incrementer="jobIncrementer">
+        <batch:step id="placeholderQueryExecution">
+            <batch:tasklet>
+                <batch:chunk reader="placeholderQuery" writer="consoleWriter" commit-interval="1"/>
+            </batch:tasklet>
+        </batch:step>
+    </batch:job>
+
+    <!-- Tasklet for Bank Lookup -->
+    <bean id="bankLookupTasklet" class="batch.custom.EDPBankLookupTasklet" scope="step">
+        <property name="dataSource" ref="dataSource" />
+        <property name="sql">
+            <value>
+                <![CDATA[
+                    SELECT 1;
+                ]]>
+            </value>
+        </property>
+    </bean>
+
+</beans>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:batch="http://www.springframework.org/schema/batch"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/batch https://www.springframework.org/schema/batch/spring-batch.xsd
+           http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Import other configuration files -->
+    <import resource="database.xml" />
+    <import resource="context.xml" />
+    <import resource="jobs-config.xml" />
+    <import resource="jobs-common.xml" />
+
+    <!-- EDP Bank Lookup Job -->
+    <batch:job id="bankLookUpJob" restartable="true" incrementer="jobIncrementer">
+        <batch:step id="bankStep">
+            <batch:tasklet ref="edpBankLookupTasklet" />
+        </batch:step>
+    </batch:job>
+
+</beans>

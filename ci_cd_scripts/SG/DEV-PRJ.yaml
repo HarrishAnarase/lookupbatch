@@ -1,0 +1,19 @@
+---
+deploymentset:
+  PKG_DEPLOY:
+    task: copyFile
+    inclSubdir: "yes"
+    source: "cew-bank-lookup-batch-1.0.0.jar"
+    target: "/prodlib/CEWMSSG3/batch/."
+
+  CNFG_DEPLOY:
+    task: rsync
+    inclSubdir: "no"
+    source: "config/*"
+    target: "/prodlib/CEWMSSG3/batch/conf/cewbanklookupbatch/"
+
+  SCRIPTS_DEPLOY:
+    task: rsync
+    inclSubdir: "no"
+    source: "scripts/"
+    target: "/prodlib/CEWMSSG3/batch/"
