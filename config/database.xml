@@ -1,0 +1,33 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:jdbc="http://www.springframework.org/schema/jdbc"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+           http://www.springframework.org/schema/jdbc
+           http://www.springframework.org/schema/jdbc/spring-jdbc-3.2.xsd">
+
+    <!-- Transaction Manager -->
+    <bean id="transactionManager"
+          class="org.springframework.batch.support.transaction.ResourcelessTransactionManager" />
+
+    <!-- NamedParameterJdbcTemplate -->
+    <bean id="rdsNamedParameterJdbcTemplate"
+          class="org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate"
+          primary="true">
+        <constructor-arg ref="rdsCustomDataSourceBean" />
+    </bean>
+
+    <!-- Custom DataSource -->
+    <bean id="rdsCustomDataSourceBean"
+          class="batch.dao.CustomDataSource">
+        <property name="oracleWalletUse" value="${oracle.wallet.use}" />
+        <property name="dbUrl" value="${db.url}" />
+        <property name="dbUser" value="${rds.db.user}" />
+        <property name="dbPassword" value="${rds.db.pwd}" />
+        <property name="tnsAdmin" value="${oracle.net.tns_admin}" />
+        <property name="oracleNetWalletLocation" value="${oracle.net.wallet_location}" />
+        <property name="driverClass" value="${db.driver.class}" />
+    </bean>
+
+</beans>
